@@ -98,8 +98,7 @@ A full-stack booking platform where customers can browse experts, view real-time
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/pri-1207/session-booking-system/edit/master/README.md
 
 # 2. Backend
 cd server
@@ -122,46 +121,6 @@ npm run dev                  # Runs on http://localhost:5173
 
 All seeded experts use password: `password123`
 
-## Deployment
-
-### Frontend → GitHub Pages
-
-1. Push code to GitHub
-2. Go to **Settings → Pages → Source → GitHub Actions**
-3. Go to **Settings → Variables → Actions** and add:
-   - `VITE_API_URL` = `https://your-backend.onrender.com/api`
-   - `VITE_SOCKET_URL` = `https://your-backend.onrender.com`
-4. Push to `main` — the workflow auto-deploys
-
-> **If deploying to `https://username.github.io/repo-name/`**, update `vite.config.js`:
-> ```js
-> base: '/repo-name/',
-> ```
-> And set `pathSegmentsToKeep = 1` in `public/404.html`.
-
-### Backend → Render (free tier)
-
-1. Create a **Web Service** on [render.com](https://render.com)
-2. Connect your GitHub repo
-3. Configure:
-   - **Root Directory:** `server`
-   - **Build Command:** `npm install`
-   - **Start Command:** `node index.js`
-4. Add Environment Variables:
-   - `MONGODB_URI` = your MongoDB Atlas connection string
-   - `JWT_SECRET` = a strong random secret
-   - `JWT_EXPIRES_IN` = `7d`
-   - `CLIENT_URL` = `https://username.github.io` (comma-separate multiple origins)
-   - `NODE_ENV` = `production`
-
-### Database → MongoDB Atlas (free tier)
-
-1. Create a free cluster at [cloud.mongodb.com](https://cloud.mongodb.com)
-2. Create a database user
-3. Whitelist `0.0.0.0/0` for network access
-4. Get the connection string and set it as `MONGODB_URI` on Render
-
-## API Reference
 
 ### Auth
 | Method | Endpoint            | Auth | Description        |
