@@ -6,8 +6,7 @@ exports.getExperts = async (req, res) => {
         const pageNum = Math.max(1, parseInt(page));
         const limitNum = Math.max(1, Math.min(50, parseInt(limit)));
 
-        const filter = {};
-        if (category && category !== 'all') filter.category = category;
+
 
         // Build pipeline to join with User for name search
         const pipeline = [
@@ -45,7 +44,6 @@ exports.getExperts = async (req, res) => {
             categories
         });
     } catch (error) {
-        console.error('getExperts error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to fetch experts' });
     }
 };
@@ -58,7 +56,6 @@ exports.getExpertById = async (req, res) => {
         }
         res.json({ success: true, data: expert });
     } catch (error) {
-        console.error('getExpertById error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to fetch expert' });
     }
 };
@@ -94,7 +91,6 @@ exports.updateSlots = async (req, res) => {
 
         res.json({ success: true, message: 'Slots updated', data: expert });
     } catch (error) {
-        console.error('updateSlots error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to update slots' });
     }
 };
@@ -117,7 +113,6 @@ exports.getMyProfile = async (req, res) => {
         }
         res.json({ success: true, data: expert });
     } catch (error) {
-        console.error('getMyProfile error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to fetch profile' });
     }
 };
@@ -138,7 +133,6 @@ exports.updateMyProfile = async (req, res) => {
 
         res.json({ success: true, message: 'Profile updated', data: expert });
     } catch (error) {
-        console.error('updateMyProfile error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to update profile' });
     }
 };

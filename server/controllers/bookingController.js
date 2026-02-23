@@ -79,7 +79,6 @@ exports.createBooking = async (req, res) => {
 
         res.status(201).json({ success: true, message: 'Booking created successfully!', data: populated });
     } catch (error) {
-        console.error('createBooking error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to create booking' });
     }
 };
@@ -99,6 +98,8 @@ exports.updateBookingStatus = async (req, res) => {
             return res.status(404).json({ success: false, message: 'Booking not found' });
         }
 
+        const io = req.app.get('io');
+
         // Free slot on cancellation
         if (status === 'cancelled') {
             await Expert.updateOne(
@@ -107,7 +108,6 @@ exports.updateBookingStatus = async (req, res) => {
                 { arrayFilters: [{ 'd.date': booking.date }, { 's.time': booking.timeSlot }] }
             );
 
-            const io = req.app.get('io');
             if (io) {
                 io.emit('slotBooked', {
                     expertId: booking.expert._id.toString(),
@@ -118,14 +118,12 @@ exports.updateBookingStatus = async (req, res) => {
             }
         }
 
-        const io = req.app.get('io');
         if (io) {
             io.emit('bookingStatusUpdated', { bookingId: booking._id, status });
         }
 
         res.json({ success: true, message: 'Status updated', data: booking });
     } catch (error) {
-        console.error('updateBookingStatus error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to update status' });
     }
 };
@@ -140,7 +138,6 @@ exports.getMyBookings = async (req, res) => {
 
         res.json({ success: true, data: bookings });
     } catch (error) {
-        console.error('getMyBookings error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to fetch bookings' });
     }
 };
@@ -150,7 +147,7 @@ exports.getExpertBookings = async (req, res) => {
     try {
         const expert = await Expert.findOne({ user: req.user._id });
         if (!expert) {
-            return res.status(404).json({ success: false, data: [] });
+            return res.json({ success: true, data: [] });
         }
 
         const bookings = await Booking.find({ expert: expert._id })
@@ -160,7 +157,6 @@ exports.getExpertBookings = async (req, res) => {
 
         res.json({ success: true, data: bookings });
     } catch (error) {
-        console.error('getExpertBookings error:', error.message);
         res.status(500).json({ success: false, message: 'Failed to fetch bookings' });
     }
 };
