@@ -11,16 +11,18 @@ const bookingRoutes = require('./routes/bookingRoutes');
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map(s => s.trim());
+
 const io = new Server(server, {
     cors: {
-        origin: process.env.CLIENT_URL || 'http://localhost:5173',
+        origin: allowedOrigins,
         methods: ['GET', 'POST', 'PATCH', 'PUT']
     }
 });
 
 app.set('io', io);
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }));
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
@@ -32,7 +34,6 @@ app.get('/api/health', (_, res) => res.json({ status: 'ok', timestamp: new Date(
 io.on('connection', (socket) => {
     socket.on('joinExpertRoom', (expertId) => socket.join(`expert_${expertId}`));
     socket.on('leaveExpertRoom', (expertId) => socket.leave(`expert_${expertId}`));
-    socket.on('disconnect', () => { });
 });
 
 app.use((err, req, res, next) => {

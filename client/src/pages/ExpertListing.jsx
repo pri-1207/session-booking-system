@@ -32,10 +32,9 @@ const ExpertListing = () => {
 
     useEffect(() => { fetchExperts(); }, [fetchExperts]);
 
-    // Debounce search
+    // Reset to page 1 when filters change
     useEffect(() => {
-        const timer = setTimeout(() => setPage(1), 0);
-        return () => clearTimeout(timer);
+        setPage(1);
     }, [search, category]);
 
     return (

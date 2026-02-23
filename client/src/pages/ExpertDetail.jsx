@@ -4,7 +4,7 @@ import { getExpertById } from '../api/expertApi';
 import { useSocket } from '../context/SocketContext';
 import { useAuth } from '../context/AuthContext';
 import { Loading, ErrorState } from '../components/StateComponents';
-import { ArrowLeft, Star, Briefcase, DollarSign, Award } from 'lucide-react';
+import { ArrowLeft, Star } from 'lucide-react';
 
 const ExpertDetail = () => {
     const { id } = useParams();
@@ -124,8 +124,7 @@ const ExpertDetail = () => {
                     ) : (
                         expert.availability?.map((day) => {
                             const availableSlots = day.slots.filter(s => !s.isBooked);
-                            const bookedSlots = day.slots.filter(s => s.isBooked);
-                            if (availableSlots.length === 0 && bookedSlots.length === 0) return null;
+                            if (day.slots.length === 0) return null;
 
                             const dateObj = new Date(day.date + 'T00:00:00');
                             const dateLabel = dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });

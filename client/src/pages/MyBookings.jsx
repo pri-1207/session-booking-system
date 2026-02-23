@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getMyBookings } from '../api/bookingApi';
 import { Loading, ErrorState, EmptyState } from '../components/StateComponents';
-import { CalendarDays, Clock, User } from 'lucide-react';
+import { CalendarDays, Clock } from 'lucide-react';
 
 const MyBookings = () => {
     const [bookings, setBookings] = useState([]);
@@ -9,7 +9,7 @@ const MyBookings = () => {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        const fetch = async () => {
+        const fetchBookings = async () => {
             try {
                 const res = await getMyBookings();
                 setBookings(res.data);
@@ -19,7 +19,7 @@ const MyBookings = () => {
                 setLoading(false);
             }
         };
-        fetch();
+        fetchBookings();
     }, []);
 
     if (loading) return <div className="container page-content"><Loading text="Loading bookings..." /></div>;

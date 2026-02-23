@@ -25,7 +25,6 @@ exports.register = async (req, res) => {
             data: { user, token }
         });
     } catch (error) {
-        console.error('Register error:', error.message);
         res.status(500).json({ success: false, message: 'Registration failed' });
     }
 };
@@ -52,7 +51,6 @@ exports.login = async (req, res) => {
             data: { user, token }
         });
     } catch (error) {
-        console.error('Login error:', error.message);
         res.status(500).json({ success: false, message: 'Login failed' });
     }
 };

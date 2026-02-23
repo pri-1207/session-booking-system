@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { getMyExpertProfile, updateMyProfile, updateSlots } from '../api/expertApi';
 import { getExpertBookings, updateBookingStatus } from '../api/bookingApi';
 import { Loading, ErrorState, EmptyState } from '../components/StateComponents';
-import { CalendarDays, Clock, Settings, Plus, X, User, CheckCircle, XCircle } from 'lucide-react';
+import { CalendarDays, Clock, Settings, Plus, User, CheckCircle, XCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const TIME_OPTIONS = [
